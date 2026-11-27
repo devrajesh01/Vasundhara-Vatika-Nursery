@@ -9,9 +9,15 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-brand-emerald/10 bg-[#f3f7f1] text-foreground">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-4 bottom-0 text-brand-emerald/[0.08]"
+        className="pointer-events-none absolute bottom-0 left-0 z-0"
       >
-        <LeafIcon size={64} className="-rotate-45" />
+        <Image
+          src="/home/randmstuf.png"
+          alt=""
+          width={408}
+          height={612}
+          className="h-40 w-auto opacity-40"
+        />
       </div>
       <div
         aria-hidden="true"
@@ -20,7 +26,7 @@ export function Footer() {
         <LeafIcon size={84} className="rotate-12" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-5 pb-5 pt-24 sm:px-8 sm:pt-28">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 pb-5 pt-24 sm:px-8 sm:pt-28">
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <Link
             href="/"
