@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ServiceCard } from "@/components/ui/ServiceCard";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SproutIcon, DropletIcon, FlowerIcon, TreeIcon } from "@/components/icons";
 
 const services = [
@@ -40,17 +41,15 @@ export function ServicesSection() {
       </div>
 
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <div className="mx-auto max-w-xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/85">
-            Services of Gardening
-          </p>
-          <h2 className="mt-3 text-3xl leading-snug text-white sm:text-4xl">
-            The Best Choice For Your Garden
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-white/75">
-            Everything you need to create and care for a greener space.
-          </p>
-        </div>
+        <SectionHeading
+          eyebrow="Services of Gardening"
+          title="The Best Choice For Your Garden"
+          description="Everything you need to create and care for a greener space."
+          align="center"
+          tone="inverse"
+          leaf="right"
+          className="max-w-xl"
+        />
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((s) => (

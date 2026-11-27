@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { SectionLabel } from "@/components/ui/SectionLabel";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CheckCircleIcon, PlayIcon } from "@/components/icons";
 
 const features = [
@@ -14,17 +14,17 @@ export function FeaturesSection() {
     <section id="features" className="bg-background py-16 sm:py-20 lg:py-24">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2 lg:gap-20 lg:px-8">
         <div className="space-y-6">
-          <SectionLabel>Care Features</SectionLabel>
-
-          <h2 className="text-3xl leading-snug sm:text-4xl">
-            We Want To Help You Grow
-            <span className="block">Your Garden</span>
-          </h2>
-
-          <p className="text-sm leading-relaxed text-foreground/70 sm:text-base">
-            We tailor every service to fit your space and needs. From the first
-            seedling to a flourishing garden, we are here to help it grow.
-          </p>
+          <SectionHeading
+            eyebrow="Care Features"
+            title={
+              <>
+                We Want To Help You Grow
+                <span className="block">Your Garden</span>
+              </>
+            }
+            description="We tailor every service to fit your space and needs. From the first seedling to a flourishing garden, we are here to help it grow."
+            leaf="left"
+          />
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {features.map((feature) => (
@@ -62,15 +62,6 @@ export function FeaturesSection() {
 
           <div className="absolute -bottom-4 -left-4 -z-10 h-full w-full rounded-3xl bg-brand-emerald/5" />
 
-          <div className="absolute right-0 -top-6 text-brand-emerald/15 sm:-right-6">
-            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
-              <path
-                d="M60 10C60 10 70 30 60 50C50 70 30 70 20 60C10 50 10 30 20 20C30 10 50 10 60 10Z"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              />
-            </svg>
-          </div>
         </div>
       </div>
     </section>

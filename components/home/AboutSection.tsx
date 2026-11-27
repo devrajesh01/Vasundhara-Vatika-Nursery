@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { SectionLabel } from "@/components/ui/SectionLabel";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { CheckCircleIcon, DoubleLeafIcon } from "@/components/icons";
 
@@ -53,18 +53,12 @@ export function AboutSection() {
         </div>
 
         <div className="space-y-6">
-          <SectionLabel>About Gardening</SectionLabel>
-
-          <h2 className="text-3xl leading-snug sm:text-4xl">
-            We&rsquo;ll Help You Create Your Dream Garden
-          </h2>
-
-          <p className="text-sm leading-relaxed text-foreground/70 sm:text-base">
-            Backed by decades of hands-on experience, our skilled team delivers
-            personalized landscaping solutions that combine beauty, functionality,
-            and long-lasting value. Let us elevate your surroundings with
-            confidence and care.
-          </p>
+          <SectionHeading
+            eyebrow="About Gardening"
+            title={<>We&rsquo;ll Help You Create Your Dream Garden</>}
+            description="Backed by decades of hands-on experience, our skilled team delivers personalized landscaping solutions that combine beauty, functionality, and long-lasting value. Let us elevate your surroundings with confidence and care."
+            leaf="right"
+          />
 
           <div className="rounded-2xl border border-brand-emerald/10 bg-white p-5 shadow-sm sm:p-6">
             <div className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
