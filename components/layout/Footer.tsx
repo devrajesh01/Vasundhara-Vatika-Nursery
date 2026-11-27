@@ -1,176 +1,120 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  PhoneIcon,
-  MailIcon,
-  MapPinIcon,
-  ClockIcon,
-  ChevronRightIcon,
-} from "@/components/icons";
+import { LeafIcon, MailIcon } from "@/components/icons";
 
-const quickLinks = [
-  { label: "About Us", href: "#about" },
-  { label: "Our Services", href: "#services" },
-  { label: "Plant Gallery", href: "#portfolio" },
-  { label: "Blog & Tips", href: "#blog" },
-  { label: "Contact Us", href: "#contact" },
-  { label: "Get A Quote", href: "#contact" },
-];
-
-const services = [
-  "Plant Nursery & Sales",
-  "Garden Landscaping",
-  "Lawn Maintenance",
-  "Watering & Irrigation",
-  "Indoor Plantation",
-  "Vegetable Gardening",
-];
+const socialPlatforms = ["Facebook", "Instagram", "YouTube", "LinkedIn"] as const;
 
 export function Footer() {
   return (
-    <footer className="bg-brand-forest text-white">
-      {/* ── Main Grid ── */}
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
-        {/* Col 1 — Brand */}
-        <div className="space-y-5">
-          <Link href="/" className="inline-flex rounded-md bg-white px-2 py-1" aria-label="Vasundhara Vatika Nursery home">
+    <footer className="relative overflow-hidden border-t border-brand-emerald/10 bg-[#f3f7f1] text-foreground">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-4 bottom-0 text-brand-emerald/[0.08]"
+      >
+        <LeafIcon size={64} className="-rotate-45" />
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-5 right-4 text-brand-emerald/[0.08]"
+      >
+        <LeafIcon size={84} className="rotate-12" />
+      </div>
+
+      <div className="relative mx-auto max-w-7xl px-5 pb-5 pt-24 sm:px-8 sm:pt-28">
+        <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
+          <Link
+            href="/"
+            className="shrink-0"
+            aria-label="Vasundhara Vatika Nursery home"
+          >
             <Image
               src="/Vasundhara-Brand-Logo.png"
               alt="Vasundhara Vatika Nursery"
               width={866}
               height={288}
-              className="h-12 w-auto"
+              className="h-10 w-auto"
             />
           </Link>
-          <p className="text-sm leading-relaxed text-white/70">
-            Bringing nature closer to your home with curated plants, garden
-            essentials, and expert botanical care since 2010.
-          </p>
-          {/* Social */}
-          <div className="flex gap-3">
-            {["facebook", "instagram", "twitter", "youtube"].map((name) => (
+
+          <div className="flex flex-col items-center gap-5 sm:flex-row sm:gap-8">
+            <div className="text-center sm:text-left">
+              <p className="text-xs font-semibold tracking-wider text-foreground">
+                GET IN TOUCH
+              </p>
               <a
-                key={name}
-                href="#"
-                aria-label={name}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-brand-emerald"
+                href="mailto:hello@vasundharavatika.in"
+                className="mt-1 inline-flex items-center gap-2 text-sm text-foreground/65 transition-colors hover:text-brand-emerald"
               >
-                <SocialIcon name={name} />
-              </a>
-            ))}
-          </div>
-        </div>
-
-        {/* Col 2 — Quick Links */}
-        <div>
-          <h3 className="mb-5 text-base text-white">Quick Links</h3>
-          <ul className="space-y-3">
-            {quickLinks.map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  className="inline-flex items-center gap-1.5 text-sm text-white/70 transition-colors hover:text-white"
-                >
-                  <ChevronRightIcon size={12} />
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Col 3 — Services */}
-        <div>
-          <h3 className="mb-5 text-base text-white">Our Services</h3>
-          <ul className="space-y-3">
-            {services.map((name) => (
-              <li key={name}>
-                <a
-                  href="#services"
-                  className="inline-flex items-center gap-1.5 text-sm text-white/70 transition-colors hover:text-white"
-                >
-                  <ChevronRightIcon size={12} />
-                  {name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Col 4 — Contact Info */}
-        <div>
-          <h3 className="mb-5 text-base text-white">Contact Info</h3>
-          <ul className="space-y-4 text-sm text-white/70">
-            <li className="flex items-start gap-3">
-              <MapPinIcon className="mt-0.5 shrink-0 text-brand-emerald" size={18} />
-              <span>123 Green Valley Road, Jaipur, Rajasthan 302001</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <PhoneIcon className="shrink-0 text-brand-emerald" size={18} />
-              <a href="tel:+919876543210" className="hover:text-white">
-                +91 98765 43210
-              </a>
-            </li>
-            <li className="flex items-center gap-3">
-              <MailIcon className="shrink-0 text-brand-emerald" size={18} />
-              <a href="mailto:hello@vasundharavatika.in" className="hover:text-white">
+                <MailIcon size={16} />
                 hello@vasundharavatika.in
               </a>
-            </li>
-            <li className="flex items-center gap-3">
-              <ClockIcon className="shrink-0 text-brand-emerald" size={18} />
-              <span>Mon – Sat: 8 AM – 7 PM</span>
-            </li>
-          </ul>
-        </div>
-      </div>
+            </div>
 
-      {/* ── Bottom Bar ── */}
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-white/50 sm:flex-row lg:px-8">
-          <p>© 2026 Vasundhara Vatika Nursery. All rights reserved.</p>
-          <div className="flex gap-4">
-            <a href="#" className="hover:text-white">Privacy Policy</a>
-            <a href="#" className="hover:text-white">Terms of Service</a>
+            <div className="flex items-center gap-2">
+              {socialPlatforms.map((platform) => (
+                <span
+                  key={platform}
+                  role="img"
+                  aria-label={platform}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-brand-emerald/15 text-foreground transition-colors hover:bg-brand-emerald/5"
+                >
+                  <SocialIcon name={platform} />
+                </span>
+              ))}
+            </div>
           </div>
+        </div>
+
+        <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-foreground/10 pt-4 text-xs text-foreground/55 sm:flex-row">
+          <p>© 2026 Vasundhara Vatika Nursery. All rights reserved.</p>
+          <nav aria-label="Footer links" className="flex items-center gap-5">
+            <a href="#about" className="transition-colors hover:text-brand-emerald">
+              About
+            </a>
+            <a href="#services" className="transition-colors hover:text-brand-emerald">
+              Services
+            </a>
+            <a
+              href="mailto:hello@vasundharavatika.in"
+              className="transition-colors hover:text-brand-emerald"
+            >
+              Contact
+            </a>
+          </nav>
         </div>
       </div>
     </footer>
   );
 }
 
-/* ── Tiny social icons ── */
-function SocialIcon({ name }: { name: string }) {
-  const size = 16;
+function SocialIcon({ name }: { name: (typeof socialPlatforms)[number] }) {
   switch (name) {
-    case "facebook":
+    case "Facebook":
       return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
           <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
         </svg>
       );
-    case "instagram":
+    case "Instagram":
       return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <rect x="2" y="2" width="20" height="20" rx="5" />
           <circle cx="12" cy="12" r="5" />
           <path d="M17.5 6.5h.01" />
         </svg>
       );
-    case "twitter":
+    case "YouTube":
       return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-        </svg>
-      );
-    case "youtube":
-      return (
-        <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
           <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
-          <path d="M9.75 15.02l5.75-3.27-5.75-3.27v6.54z" fill="#126B34" />
+          <path d="M9.75 15.02l5.75-3.27-5.75-3.27v6.54z" fill="#f3f7f1" />
         </svg>
       );
-    default:
-      return null;
+    case "LinkedIn":
+      return (
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6.5 8.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM5 10h3v9H5zM10 10h2.9v1.2h.1c.4-.7 1.3-1.4 2.8-1.4 3 0 3.6 1.9 3.6 4.3V19h-3v-4.3c0-1 0-2.2-1.4-2.2s-1.7 1.1-1.7 2.1V19h-3z" />
+        </svg>
+      );
   }
 }
