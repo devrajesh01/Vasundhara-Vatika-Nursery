@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
-import { LeafIcon } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 
 const navLinks = [
@@ -18,17 +19,19 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-foreground/5 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 lg:px-8">
+    <header className="absolute inset-x-0 top-0 z-50 bg-transparent font-sans">
+      <div className="mx-3 mt-3 flex items-center justify-between rounded-full border border-white/80 bg-white/95 px-4 py-2 shadow-lg backdrop-blur-md sm:mx-5 sm:mt-5 sm:px-6 lg:mx-auto lg:max-w-7xl">
         {/* ── Logo ── */}
-        <a href="/" className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-emerald">
-            <LeafIcon className="text-white" size={18} />
-          </span>
-          <span className="font-heading text-lg font-semibold tracking-tight text-foreground">
-            Vasundhara Vatika
-          </span>
-        </a>
+        <Link href="/" className="flex items-center" aria-label="Vasundhara Vatika Nursery home">
+          <Image
+            src="/Vasundhara-Brand-Logo.png"
+            alt="Vasundhara Vatika Nursery"
+            width={866}
+            height={288}
+            priority
+            className="h-9 w-auto sm:h-10"
+          />
+        </Link>
 
         {/* ── Desktop Nav ── */}
         <nav className="hidden items-center gap-1 lg:flex">

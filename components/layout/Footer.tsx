@@ -1,5 +1,6 @@
+import Image from "next/image";
+import Link from "next/link";
 import {
-  LeafIcon,
   PhoneIcon,
   MailIcon,
   MapPinIcon,
@@ -32,14 +33,15 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
         {/* Col 1 — Brand */}
         <div className="space-y-5">
-          <a href="/" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-emerald">
-              <LeafIcon className="text-white" size={18} />
-            </span>
-            <span className="font-heading text-lg font-semibold tracking-tight">
-              Vasundhara Vatika
-            </span>
-          </a>
+          <Link href="/" className="inline-flex rounded-md bg-white px-2 py-1" aria-label="Vasundhara Vatika Nursery home">
+            <Image
+              src="/Vasundhara-Brand-Logo.png"
+              alt="Vasundhara Vatika Nursery"
+              width={866}
+              height={288}
+              className="h-12 w-auto"
+            />
+          </Link>
           <p className="text-sm leading-relaxed text-white/70">
             Bringing nature closer to your home with curated plants, garden
             essentials, and expert botanical care since 2010.
